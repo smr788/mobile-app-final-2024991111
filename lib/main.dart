@@ -1,5 +1,6 @@
-
 import 'package:flutter/material.dart';
+
+import 'screens/home_screen.dart';
 
 // Application starting point
 void main() {
@@ -17,27 +18,12 @@ class RecipeExplorerApp extends StatelessWidget {
 
       // Application theme
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.deepOrange,
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
         useMaterial3: true,
       ),
 
-      // First screen
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Recipe Explorer'),
-          backgroundColor: Colors.deepOrange,
-          foregroundColor: Colors.white,
-        ),
-
-        body: const Center(
-          child: Text(
-            'Welcome to Recipe Explorer!',
-            style: TextStyle(fontSize: 22),
-          ),
-        ),
-      ),
+      // Connect the home screen
+      home: const HomeScreen(),
     );
   }
 }
