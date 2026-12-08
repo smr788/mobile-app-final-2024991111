@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/category.dart';
 import '../services/meal_api.dart';
+import 'meal_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final Future<List<Category>> Function()? categoryLoader;
@@ -50,6 +51,16 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  // Navigate to the selected category
+  void openCategory(Category category) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => MealListScreen(category: category.name),
+      ),
+    );
+  }
+
   // Build home screen
   @override
   Widget build(BuildContext context) {
@@ -59,7 +70,6 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Colors.deepOrange,
         foregroundColor: Colors.white,
       ),
-
       body: buildBody(),
     );
   }
@@ -141,38 +151,43 @@ class _HomeScreenState extends State<HomeScreen> {
                   borderRadius: BorderRadius.circular(16),
                 ),
 
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Category image
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8),
+                // Make category card clickable
+                child: InkWell(
+                  onTap: () => openCategory(category),
 
-                        child: Image.network(
-                          category.thumbnail,
-                          fit: BoxFit.contain,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Category image
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
 
-                          errorBuilder: (context, error, stackTrace) {
-                            return const Icon(Icons.restaurant, size: 60);
-                          },
+                          child: Image.network(
+                            category.thumbnail,
+                            fit: BoxFit.contain,
+
+                            errorBuilder: (context, error, stackTrace) {
+                              return const Icon(Icons.restaurant, size: 60);
+                            },
+                          ),
                         ),
                       ),
-                    ),
 
-                    // Category name
-                    Padding(
-                      padding: const EdgeInsets.all(10),
+                      // Category name
+                      Padding(
+                        padding: const EdgeInsets.all(10),
 
-                      child: Text(
-                        category.name,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.bold,
+                        child: Text(
+                          category.name,
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },
