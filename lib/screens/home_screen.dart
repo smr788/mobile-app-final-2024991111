@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../services/meal_api.dart';
 import 'meal_list_screen.dart';
+import 'search_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final Future<List<Category>> Function()? categoryLoader;
@@ -51,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // Navigate to the selected category
+  // Navigate to selected category
   void openCategory(Category category) {
     Navigator.push(
       context,
@@ -61,7 +62,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Build home screen
+  // Navigate to search screen
+  void openSearch() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const SearchScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -69,12 +77,21 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('Recipe Explorer'),
         backgroundColor: Colors.deepOrange,
         foregroundColor: Colors.white,
+
+        // Search navigation button
+        actions: [
+          IconButton(
+            onPressed: openSearch,
+            icon: const Icon(Icons.search),
+            tooltip: 'Search Recipes',
+          ),
+        ],
       ),
+
       body: buildBody(),
     );
   }
 
-  // Display loading, error or category grid
   Widget buildBody() {
     // Loading indicator
     if (isLoading) {
@@ -151,7 +168,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   borderRadius: BorderRadius.circular(16),
                 ),
 
-                // Make category card clickable
                 child: InkWell(
                   onTap: () => openCategory(category),
 
