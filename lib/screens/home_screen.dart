@@ -5,6 +5,7 @@ import '../services/meal_api.dart';
 import 'meal_list_screen.dart';
 import 'search_screen.dart';
 import 'favorites_screen.dart';
+import 'random_recipe_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final Future<List<Category>> Function()? categoryLoader;
@@ -20,14 +21,13 @@ class _HomeScreenState extends State<HomeScreen> {
   bool isLoading = true;
   String? errorMessage;
 
-  // Load categories when the screen opens
   @override
   void initState() {
     super.initState();
     loadCategories();
   }
 
-  // Fetch categories from API or test data
+  // Fetch categories
   Future<void> loadCategories() async {
     setState(() {
       isLoading = true;
@@ -53,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // Navigate to selected category
+  // Open selected category
   void openCategory(Category category) {
     Navigator.push(
       context,
@@ -63,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Navigate to search screen
+  // Open search screen
   void openSearch() {
     Navigator.push(
       context,
@@ -71,11 +71,19 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Navigate to favorites screen
+  // Open favorites screen
   void openFavorites() {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+    );
+  }
+
+  // Open random recipe screen
+  void openRandomRecipe() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const RandomRecipeScreen()),
     );
   }
 
@@ -101,6 +109,13 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.favorite),
             tooltip: 'My Favorites',
           ),
+
+          // Random recipe button
+          IconButton(
+            onPressed: openRandomRecipe,
+            icon: const Icon(Icons.shuffle),
+            tooltip: 'Surprise Me',
+          ),
         ],
       ),
 
@@ -114,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    // Error message and retry button
+    // Error state
     if (errorMessage != null) {
       return Center(
         child: Column(
@@ -133,12 +148,12 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
 
-    // Empty category response
+    // Empty response
     if (categories.isEmpty) {
       return const Center(child: Text('No categories found'));
     }
 
-    // Display food categories
+    // Display categories
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -155,6 +170,29 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Text(
             'Choose your favorite food category',
             style: TextStyle(color: Colors.grey),
+          ),
+        ),
+
+        const SizedBox(height: 12),
+
+        // Surprise Me button
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: openRandomRecipe,
+              icon: const Icon(Icons.shuffle),
+              label: const Text('Surprise Me'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.deepOrange,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.all(14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
           ),
         ),
 
@@ -190,7 +228,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Category image
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.all(8),
@@ -206,7 +243,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
 
-                      // Category name
                       Padding(
                         padding: const EdgeInsets.all(10),
 
