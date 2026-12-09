@@ -4,6 +4,7 @@ import '../models/category.dart';
 import '../services/meal_api.dart';
 import 'meal_list_screen.dart';
 import 'search_screen.dart';
+import 'favorites_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final Future<List<Category>> Function()? categoryLoader;
@@ -70,6 +71,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // Navigate to favorites screen
+  void openFavorites() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -78,12 +87,19 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Colors.deepOrange,
         foregroundColor: Colors.white,
 
-        // Search navigation button
         actions: [
+          // Search button
           IconButton(
             onPressed: openSearch,
             icon: const Icon(Icons.search),
             tooltip: 'Search Recipes',
+          ),
+
+          // Favorites button
+          IconButton(
+            onPressed: openFavorites,
+            icon: const Icon(Icons.favorite),
+            tooltip: 'My Favorites',
           ),
         ],
       ),
