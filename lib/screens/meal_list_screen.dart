@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
 import '../widgets/meal_card.dart';
+import 'meal_detail_screen.dart';
 
 class MealListScreen extends StatefulWidget {
   final String category;
@@ -52,6 +53,16 @@ class _MealListScreenState extends State<MealListScreen> {
         isLoading = false;
       });
     }
+  }
+
+  // Open complete recipe details
+  void openMeal(Meal meal) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => MealDetailScreen(mealId: meal.id),
+      ),
+    );
   }
 
   @override
@@ -107,14 +118,18 @@ class _MealListScreenState extends State<MealListScreen> {
           child: GridView.builder(
             padding: const EdgeInsets.all(12),
             itemCount: meals.length,
+
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
               childAspectRatio: 0.85,
             ),
+
             itemBuilder: (context, index) {
-              return MealCard(meal: meals[index]);
+              final meal = meals[index];
+
+              return MealCard(meal: meal, onTap: () => openMeal(meal));
             },
           ),
         ),
