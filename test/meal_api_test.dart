@@ -12,8 +12,7 @@ void main() {
 
   // Test meals by category
   test('Fetch chicken meals', () async {
-    final meals =
-        await MealApi.getMealsByCategory('Chicken');
+    final meals = await MealApi.getMealsByCategory('Chicken');
 
     expect(meals, isNotEmpty);
   });

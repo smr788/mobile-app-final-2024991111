@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
+import '../theme/app_theme.dart';
 
 class MealCard extends StatelessWidget {
   final Meal meal;
@@ -11,36 +12,45 @@ class MealCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 3,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Meal image
+            // Recipe image
             Expanded(
               child: Image.network(
                 meal.thumbnail,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
-                  return const Center(child: Icon(Icons.restaurant, size: 60));
+                  return const Center(
+                    child: Icon(
+                      Icons.restaurant,
+                      size: 50,
+                      color: AppTheme.primary,
+                    ),
+                  );
                 },
               ),
             ),
 
-            // Meal name
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                meal.name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
+            // Recipe name
+            SizedBox(
+              height: 60,
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Text(
+                    meal.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
             ),

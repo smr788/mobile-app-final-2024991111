@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/category.dart';
 import '../services/meal_api.dart';
+import '../theme/app_theme.dart';
 import 'meal_list_screen.dart';
 import 'search_screen.dart';
 import 'favorites_screen.dart';
@@ -27,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
     loadCategories();
   }
 
-  // Fetch categories
+  // Load categories from API
   Future<void> loadCategories() async {
     setState(() {
       isLoading = true;
@@ -53,38 +54,9 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // Open selected category
-  void openCategory(Category category) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => MealListScreen(category: category.name),
-      ),
-    );
-  }
-
-  // Open search screen
-  void openSearch() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const SearchScreen()),
-    );
-  }
-
-  // Open favorites screen
-  void openFavorites() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
-    );
-  }
-
-  // Open random recipe screen
-  void openRandomRecipe() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const RandomRecipeScreen()),
-    );
+  // Navigate to another screen
+  void openScreen(Widget screen) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) => screen));
   }
 
   @override
@@ -92,39 +64,32 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Recipe Explorer'),
-        backgroundColor: Colors.deepOrange,
+        backgroundColor: AppTheme.primary,
         foregroundColor: Colors.white,
-
         actions: [
-          // Search button
           IconButton(
-            onPressed: openSearch,
             icon: const Icon(Icons.search),
             tooltip: 'Search Recipes',
+            onPressed: () => openScreen(const SearchScreen()),
           ),
-
-          // Favorites button
           IconButton(
-            onPressed: openFavorites,
             icon: const Icon(Icons.favorite),
             tooltip: 'My Favorites',
+            onPressed: () => openScreen(const FavoritesScreen()),
           ),
-
-          // Random recipe button
           IconButton(
-            onPressed: openRandomRecipe,
             icon: const Icon(Icons.shuffle),
             tooltip: 'Surprise Me',
+            onPressed: () => openScreen(const RandomRecipeScreen()),
           ),
         ],
       ),
-
-      body: buildBody(),
+      body: SafeArea(child: buildBody()),
     );
   }
 
   Widget buildBody() {
-    // Loading indicator
+    // Loading state
     if (isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -136,9 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(errorMessage!),
-
             const SizedBox(height: 12),
-
             ElevatedButton(
               onPressed: loadCategories,
               child: const Text('Retry'),
@@ -148,120 +111,95 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
 
-    // Empty response
+    // Empty state
     if (categories.isEmpty) {
       return const Center(child: Text('No categories found'));
     }
 
-    // Display categories
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(16, 20, 16, 4),
-          child: Text(
+    // Main home screen
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
             'Explore Recipes',
             style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
           ),
-        ),
 
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Text(
+          const SizedBox(height: 6),
+
+          const Text(
             'Choose your favorite food category',
-            style: TextStyle(color: Colors.grey),
+            style: TextStyle(color: AppTheme.textSecondary),
           ),
-        ),
 
-        const SizedBox(height: 12),
+          const SizedBox(height: 16),
 
-        // Surprise Me button
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: SizedBox(
+          // Random recipe button
+          SizedBox(
             width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: openRandomRecipe,
-              icon: const Icon(Icons.shuffle),
-              label: const Text('Surprise Me'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.deepOrange,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.all(14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
+            child: ElevatedButton(
+              onPressed: () => openScreen(const RandomRecipeScreen()),
+              child: const Text('Surprise Me'),
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Category grid
+          Expanded(
+            child: GridView.builder(
+              itemCount: categories.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 1.1,
               ),
-            ),
-          ),
-        ),
+              itemBuilder: (context, index) {
+                final category = categories[index];
 
-        const SizedBox(height: 12),
-
-        // Category grid
-        Expanded(
-          child: GridView.builder(
-            padding: const EdgeInsets.all(12),
-            itemCount: categories.length,
-
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 1.1,
-            ),
-
-            itemBuilder: (context, index) {
-              final category = categories[index];
-
-              return Card(
-                elevation: 3,
-                clipBehavior: Clip.antiAlias,
-
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-
-                child: InkWell(
-                  onTap: () => openCategory(category),
-
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-
-                          child: Image.network(
-                            category.thumbnail,
-                            fit: BoxFit.contain,
-
-                            errorBuilder: (context, error, stackTrace) {
-                              return const Icon(Icons.restaurant, size: 60);
-                            },
+                return Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () =>
+                        openScreen(MealListScreen(category: category.name)),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: Image.network(
+                              category.thumbnail,
+                              fit: BoxFit.contain,
+                              errorBuilder: (context, error, stackTrace) {
+                                return const Icon(Icons.restaurant, size: 50);
+                              },
+                            ),
                           ),
                         ),
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.all(10),
-
-                        child: Text(
-                          category.name,
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.bold,
+                        Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Text(
+                            category.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

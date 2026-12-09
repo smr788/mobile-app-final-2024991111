@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_screen.dart';
+import 'theme/app_theme.dart';
 
-// Application starting point
 void main() {
   runApp(const RecipeExplorerApp());
 }
@@ -15,14 +15,7 @@ class RecipeExplorerApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Recipe Explorer',
-
-      // Application theme
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
-        useMaterial3: true,
-      ),
-
-      // Connect the home screen
+      theme: AppTheme.lightTheme,
       home: const HomeScreen(),
     );
   }

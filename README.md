@@ -1,17 +1,70 @@
-# recipe_explorer
+# Recipe Explorer
 
-A new Flutter project.
+Recipe Explorer is a simple Flutter mobile application
+for discovering cooking recipes from around the world.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Browse food categories
+- Search recipes by name
+- View ingredients and measurements
+- Read cooking instructions
+- Watch YouTube cooking tutorials
+- Save favorite recipes
+- Discover random recipes using Surprise Me
+- Loading and error handling
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies Used
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter and Dart
+- TheMealDB REST API
+- HTTP
+- Shared Preferences
+- URL Launcher
+- Git and GitHub
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Project Structure
+
+    lib/
+    ├── models/
+    ├── screens/
+    ├── services/
+    ├── theme/
+    ├── widgets/
+    └── main.dart
+
+    test/
+    assets/
+
+## Installation
+
+    git clone https://github.com/smr788/mobile-app-final-2024991111.git
+    cd mobile-app-final-2024991111
+    flutter pub get
+    flutter run
+
+## Testing
+
+    flutter analyze
+    flutter test
+
+The project contains 49 automated tests covering
+data models, API services and application features.
+
+## Limitations
+
+- Internet access is required to fetch new recipes.
+- Favorite recipes are stored locally.
+- Recipe availability depends on the external API.
+
+## API Source
+
+https://www.themealdb.com/
+
+## Conclusion
+
+This project demonstrates Flutter mobile application
+development, REST API integration, reusable widgets,
+local storage and automated testing.
+
+Developed as a university mobile application final project.
