@@ -74,7 +74,6 @@ class MealApi {
     if (meals.isEmpty) {
       throw Exception('No meal found');
       // final exam // throw Exception(icon: icons.error, message: 'No meal found');
-
     }
 
     return Meal.fromJson(meals.first);
