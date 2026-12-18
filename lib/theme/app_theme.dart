@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
   // Application colors
-  static const Color primary = Color(0xFFE65100);
-  static const Color secondary = Color(0xFFFF9800);
-  static const Color background = Color(0xFFFFF8F2);
+  static const Color primary = Color.fromARGB(255, 58, 29, 199);
+  static const Color secondary = Color.fromARGB(255, 47, 110, 70);
+  static const Color background = Color.fromARGB(255, 178, 144, 114);
   static const Color surface = Colors.white;
   static const Color textPrimary = Color(0xFF263238);
   static const Color textSecondary = Color(0xFF757575);
@@ -35,7 +35,7 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: TextStyle(
           color: Colors.white,
-          fontSize: 22,
+          fontSize: 21,
           fontWeight: FontWeight.bold,
         ),
       ),
